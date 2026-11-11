@@ -1,0 +1,17 @@
+# secrets
+.env
+*.pem
+*.key
+id_*
+*.pub
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# os / editor
+.DS_Store
+.vscode/
+.idea/
