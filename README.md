@@ -61,7 +61,7 @@ class AgentState(TypedDict):
 | 명확화 질문을 계속 반복하며 끝나지 않음 | `clarification_count` 상한(2회) + 이전 질문과 유사도 0.9 이상이면 스킵하는 중복 질문 감지 (`difflib`) |
 | 리플렉션이 사소한 지적에도 재작업을 돌려 무한 루프 | 비평 결과를 LLM이 다시 True/False로 판정하게 하고, `reflection_count` 2회 도달 시 현재 초안 + 비평을 묶어 강제 종료 |
 | 대화가 길어지면 프롬프트가 터짐 | 최근 대화 8,000토큰 예산으로 윈도잉, 12,000토큰 초과 시 오래된 구간을 600토큰 요약으로 축약해 `memory_summary`에 보관 |
-| 검색 결과 중복·저품질 | URL 정규화 + 제목 유사도 기반 병합/중복 제거, 도메인 화이트리스트·블랙리스트 점수화 (reflect 단계) |
+| 검색 결과 중복·저품질 | URL·제목 유사도 기반 병합/중복 제거. `reflect.py` 단계에서는 도메인 화이트리스트·블랙리스트 점수화도 실험했으나, 최종 버전에서는 Tavily score 정렬로 단순화 |
 | 사용자가 "왜 플래너로 갔는지" 알 수 없음 | router가 바로 planner로 가지 않고 "요청이 명확하다"는 AI 메시지를 남긴 뒤 자기 자신으로 돌아오는 **self-loop "생각" 단계** 추가 |
 | 노드가 많아질수록 reflect ↔ router 왕복이 복잡해짐 | reflect 노드의 판단 로직을 router로 흡수해 그래프를 단순화 (최종 버전) |
 | 한/영 혼용 검색 품질 | `RESEARCH_LANG_MODE`(en / ko / both)와 `OUTPUT_LANG` 분리 설정 |
@@ -76,7 +76,7 @@ class AgentState(TypedDict):
 | 4 | `reflectandagent.ipynb` / `reflectandagent.py` | **최종 버전.** reflect를 router에 통합, router self-loop "생각" 단계, API 키 `.env` 분리 |
 | – | `workflow_graph.png` | 최종 그래프를 `app.get_graph().draw_png()`로 출력한 이미지 |
 
-`.py` 파일은 같은 이름의 노트북을 내보낸 것입니다. 실행은 `reflectandagent.py` 기준으로 보시면 됩니다.
+`reflectandagent.py`는 최종 노트북을 실행용 스크립트로 정리한 것이고, `reflect.py`는 중간 단계 노트북을 그대로 내보낸 것입니다. 실행은 `reflectandagent.py` 기준으로 보시면 됩니다.
 
 ## 5. 실행 방법
 
