@@ -40,18 +40,14 @@ OUTPUT_LANG = "en"           # "en" | "ko"
 
 # ==== 환경 설정, 모델 로딩, Tool 정의 ====
 def setup_environment():
-    # 💥 중요: "tvly-..." 부분에 본인의 Tavily API 키를 입력하세요.
     TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
     os.environ["TAVILY_API_KEY"] = TAVILY_API_KEY
     return TavilyClient(api_key=TAVILY_API_KEY)
 
 tavily_client = setup_environment()
 
-# 🤫 제공해주신 본인의 Gemini API 키를 "" 안에 붙여넣으세요.
-# (보안을 위해 이 키는 나중에 꼭 교체해주세요!)
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
-# ✨ 모델을 초기화할 때 위 API 키를 직접 전달합니다.
 model = ChatGoogleGenerativeAI(
     model="gemini-1.5-flash",
     google_api_key=GOOGLE_API_KEY
