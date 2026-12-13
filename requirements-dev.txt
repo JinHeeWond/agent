@@ -1,0 +1,3 @@
+-r requirements.txt
+pytest>=8
+pydot          # --save-graph 용 (시스템 graphviz도 필요)
